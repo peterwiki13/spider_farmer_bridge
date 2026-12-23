@@ -60,6 +60,24 @@ Pick your **growing system** and the card draws it with its water, roots, pipes 
 
 The **pH, EC, temperature and level** of the water can come from any sensor in Home Assistant, whatever its brand.
 
+## Dressed for the holidays
+
+A tent deserves a party too. 🎉 There are ten sets of decorations: garlands and lights on the tent, a few pieces around it, ornaments on the plants, and even a Santa hat on the water tank.
+
+<p align="center"><img src="https://raw.githubusercontent.com/peterwiki13/spider_farmer_bridge/ec52733fdf31d7b62ce9113cb23eebb505284301/holiday-christmas.gif" width="600" alt="Christmas: snow falls, the lights blink, a tree, a snowman and presents next to the tent"></p>
+
+<table>
+<tr><td align="center" width="33%"><img src="https://raw.githubusercontent.com/peterwiki13/spider_farmer_bridge/ec52733fdf31d7b62ce9113cb23eebb505284301/holiday-newyear.jpg" width="265" alt="The tent decorated for New Year"><br><b>New Year</b></td><td align="center" width="33%"><img src="https://raw.githubusercontent.com/peterwiki13/spider_farmer_bridge/ec52733fdf31d7b62ce9113cb23eebb505284301/holiday-lunar.jpg" width="265" alt="The tent decorated for Lunar New Year"><br><b>Lunar New Year</b></td><td align="center" width="33%"><img src="https://raw.githubusercontent.com/peterwiki13/spider_farmer_bridge/ec52733fdf31d7b62ce9113cb23eebb505284301/holiday-valentine.jpg" width="265" alt="The tent decorated for Valentine's Day"><br><b>Valentine's Day</b></td></tr>
+<tr><td align="center" width="33%"><img src="https://raw.githubusercontent.com/peterwiki13/spider_farmer_bridge/ec52733fdf31d7b62ce9113cb23eebb505284301/holiday-patrick.jpg" width="265" alt="The tent decorated for St. Patrick's Day"><br><b>St. Patrick's Day</b></td><td align="center" width="33%"><img src="https://raw.githubusercontent.com/peterwiki13/spider_farmer_bridge/ec52733fdf31d7b62ce9113cb23eebb505284301/holiday-easter.jpg" width="265" alt="The tent decorated for Easter"><br><b>Easter</b></td><td align="center" width="33%"><img src="https://raw.githubusercontent.com/peterwiki13/spider_farmer_bridge/ec52733fdf31d7b62ce9113cb23eebb505284301/holiday-eid.jpg" width="265" alt="The tent decorated for Eid al-Fitr"><br><b>Eid al-Fitr</b></td></tr>
+<tr><td align="center" width="33%"><img src="https://raw.githubusercontent.com/peterwiki13/spider_farmer_bridge/ec52733fdf31d7b62ce9113cb23eebb505284301/holiday-halloween.jpg" width="265" alt="The tent decorated for Halloween"><br><b>Halloween</b></td><td align="center" width="33%"><img src="https://raw.githubusercontent.com/peterwiki13/spider_farmer_bridge/ec52733fdf31d7b62ce9113cb23eebb505284301/holiday-dead.jpg" width="265" alt="The tent decorated for Day of the Dead"><br><b>Day of the Dead</b></td><td align="center" width="33%"><img src="https://raw.githubusercontent.com/peterwiki13/spider_farmer_bridge/ec52733fdf31d7b62ce9113cb23eebb505284301/holiday-diwali.jpg" width="265" alt="The tent decorated for Diwali"><br><b>Diwali</b></td></tr>
+</table>
+
+**Off by default.** Turn it on under Settings → **Holiday decorations**: choose one, or *Automatic*, which decorates the tent when the day comes, going by the date and the country set in Home Assistant.
+
+<p align="center"><img src="https://raw.githubusercontent.com/peterwiki13/spider_farmer_bridge/ec52733fdf31d7b62ce9113cb23eebb505284301/holiday-setting.jpg" width="450" alt="The Holiday decorations setting, on Automatic. Today: Christmas"></p>
+
+Every piece on the floor can be moved or hidden, and they go with any tent size and growing system.
+
 ## How to set it up
 
 Everything is on the card's own **Settings** tab, and every change shows at once. If the PPFD card is already set up, its tent size, light and heights are taken over.
@@ -94,7 +112,7 @@ Everything is on the card's own **Settings** tab, and every change shows at once
 
 - **It never switches anything.** The only service it calls is `sf.set_card_option`, to save its settings (`tent3d:<card_id>`; the tab switch is `tent3d_tab`).
 - **No Python changes.** The other cards keep their tags, keys and behaviour.
-- **No new library.** It uses the bundled `three.min.js`, loaded only when the view is opened. The bundle grows by about 200 KB. `@types/three` is a development dependency (types only).
+- **No new library.** It uses the bundled `three.min.js`, loaded only when the view is opened. The bundle grows by about 240 KB. `@types/three` is a development dependency (types only).
 - **Light on the device.** It draws only while it is on screen and something moves, at most 30 fps, and lowers its detail by itself on a slow device.
 - **All six languages**, metric and imperial.
 - No brand logos or third-party models: everything is drawn in code.
@@ -102,7 +120,7 @@ Everything is on the card's own **Settings** tab, and every change shows at once
 <details>
 <summary><b>How it was tested</b></summary>
 
-- **Card tests: 1450 passed** (133 new). They use the real three.js with a renderer that draws nothing and count what is not freed. One of them puts a card through a random life of changes and checks that it ends up showing exactly what a freshly opened one shows. Others check that no hose runs under a plant that is not its own.
+- **Card tests: 1480 passed** (163 new). They use the real three.js with a renderer that draws nothing and count what is not freed. One of them puts a card through a random life of changes and checks that it ends up showing exactly what a freshly opened one shows. Others check that no hose runs under a plant that is not its own, and that every holiday draws on every installation.
 - **Real Home Assistant 2025.12 frontend**, with simulated entities: normal, sections and panel views, as a tab, 48 view changes, saving and reloading, the more-info dialog, light and dark theme.
 - **Real browsers, headless:** Chrome (also WebGL 1 only, WebGL off, lost contexts, 20 cards on one page, touch, full screen) and WebKitGTK, the engine family of Safari.
 - **Python suite: 1340 passed** on Python 3.14 with HA 2026.12.3; `ruff` is clean.
